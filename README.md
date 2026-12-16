@@ -1,59 +1,95 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Meetly
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Meetly est une application web de jumelage selon les intérêts, destinée aux étudiants et au personnel du Collège La Cité. Elle permet de créer un profil, de choisir ses intérêts et de rencontrer des personnes qui partagent les mêmes passions.
 
-## About Laravel
+## Fonctionnalités
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Inscription** avec un courriel au format `numeroetudiant@collegelacite.ca`
+- **Connexion et déconnexion**, avec l'option « Se souvenir de moi »
+- **Réinitialisation du mot de passe**
+- **Choix des intérêts** après l'inscription
+- **Profil** modifiable : nom, prénom, photo, bio, visibilité, type de connexion recherché, mode sombre et langue
+- **Likes et matchs** entre utilisateurs
+- **Messagerie** entre utilisateurs
+- **Administration** : suspension de comptes (liste noire)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Technologies utilisées
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP et le framework **Laravel**
+- Base de données **SQLite**
+- **Vite** pour les ressources du front-end (CSS et JavaScript)
+- **Composer** et **npm** pour les dépendances
+- **Git** et **GitHub** pour le suivi du projet
+- **Jira** (méthode Scrum) pour la gestion du projet
 
-## Learning Laravel
+## Installation
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Prérequis
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP 8.2 ou plus récent
+- Composer
+- Node.js et npm
+- Git
 
-## Laravel Sponsors
+### Étapes
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+1. Cloner le dépôt :
+   ```bash
+   git clone https://github.com/souk-a/Meetly.git
+   cd Meetly
+   ```
 
-### Premium Partners
+2. Installer les dépendances :
+   ```bash
+   composer install
+   npm install
+   ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+3. Créer le fichier de configuration :
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Sur Windows (PowerShell), utiliser `copy .env.example .env`.
 
-## Contributing
+4. Créer la base de données SQLite (si le fichier `database/database.sqlite` n'existe pas) :
+   ```bash
+   New-Item database/database.sqlite
+   ```
+   Sur Mac ou Linux : `touch database/database.sqlite`.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+5. Créer les tables et ajouter les données de départ (intérêts et utilisateurs) :
+   ```bash
+   php artisan migrate --seed
+   ```
 
-## Code of Conduct
+## Exécution
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Ouvrir deux terminaux dans le dossier du projet.
 
-## Security Vulnerabilities
+Terminal 1, le serveur Laravel :
+```bash
+php artisan serve
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Terminal 2, les ressources du front-end :
+```bash
+npm run dev
+```
 
-## License
+Ouvrir ensuite l'adresse **http://127.0.0.1:8000** dans le navigateur.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Structure du projet
+
+- `app/Http/Controllers/` : les contrôleurs (authentification, profil, intérêts, etc.)
+- `app/Models/` : les modèles (User, Interet, etc.)
+- `resources/views/` : les pages affichées
+- `routes/web.php` : les routes de l'application
+- `database/migrations/` et `database/seeders/` : la structure et les données de départ de la base
+
+## Auteures
+
+- Soukaina Laajil
+- Yassmine Satea
+
+Projet réalisé dans le cadre d'un cours au Collège La Cité.
