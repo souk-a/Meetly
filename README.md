@@ -4,14 +4,38 @@ Meetly est une application web de jumelage selon les intérêts, destinée aux �
 
 ## Fonctionnalités
 
+### Compte et profil
 - **Inscription** avec un courriel au format `numeroetudiant@collegelacite.ca`
 - **Connexion et déconnexion**, avec l'option « Se souvenir de moi »
 - **Réinitialisation du mot de passe**
 - **Choix des intérêts** après l'inscription
 - **Profil** modifiable : nom, prénom, photo, bio, visibilité, type de connexion recherché, mode sombre et langue
-- **Likes et matchs** entre utilisateurs
-- **Messagerie** entre utilisateurs
-- **Administration** : suspension de comptes (liste noire)
+
+### Rencontres
+- **Swipe** : liker ou passer un profil, avec création de matchs
+- **Tableau de bord** : historique des swipes, avec possibilité d'annuler un swipe
+- **Messagerie** : discussions entre utilisateurs, avec demandes de conversation à accepter ou refuser
+
+### Groupes
+- Créer, modifier et supprimer un groupe
+- Rejoindre ou quitter un groupe, et inviter des utilisateurs
+- Messages de groupe
+- Gestion des membres : exclure, promouvoir ou rétrograder
+
+### Événements
+- Créer, modifier, annuler et supprimer un événement
+- Demander à participer ou annuler sa participation
+- Accepter ou refuser les demandes des participants
+
+### Sécurité et modération
+- **Signaler** un profil
+- **Bloquer** et débloquer un utilisateur
+
+### Administration
+- Tableau de bord administrateur
+- Gestion des utilisateurs : modifier, suspendre (liste noire) ou supprimer
+- Traitement des profils signalés
+- Gestion des intérêts, des groupes et des événements
 
 ## Technologies utilisées
 
