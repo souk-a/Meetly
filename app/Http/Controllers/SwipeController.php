@@ -14,8 +14,12 @@ use Illuminate\Support\Facades\Mail;
 
 class SwipeController extends Controller
 {
+    /**
+     * Enregistre un refus ou un like, puis crée une demande de message ou un match réciproque.
+     */
     public function swipe(Request $request)
     {
+        // Vérifie l'identifiant du profil visé, l'action et le message facultatif.
         $request->validate([
             'user_id' => 'required|exists:users,id',
             'action'  => 'required|in:like,pass',
@@ -25,10 +29,12 @@ class SwipeController extends Controller
         $userId   = Auth::id();
         $targetId = $request->user_id;
 
+        // Empêche un utilisateur d'effectuer une action sur son propre profil.
         if ($userId === (int) $targetId) {
             return response()->json(['error' => 'Action invalide.'], 422);
         }
 
+        // Vérifie qu'aucun des deux utilisateurs n'a bloqué l'autre.
         $isBlocked = UserBlock::query()
             ->where(function ($query) use ($userId, $targetId) {
                 $query->where('blocker_id', $userId)->where('blocked_id', $targetId);
@@ -42,6 +48,7 @@ class SwipeController extends Controller
             return response()->json(['error' => 'Ce profil n est plus disponible.'], 422);
         }
 
+        // Enregistre un refus après avoir supprimé un éventuel refus précédent dans le même sens.
         if ($request->action === 'pass') {
             Match_::query()
                 ->where('user_1_id', $userId)
@@ -58,7 +65,7 @@ class SwipeController extends Controller
             return response()->json(['status' => 'passed']);
         }
 
-        // Message is required for a like
+        // Un like doit inclure un message non vide.
         $message = trim($request->message ?? '');
         if ($message === '') {
             return response()->json(['error' => 'Un message est requis pour liker.'], 422);
@@ -66,14 +73,14 @@ class SwipeController extends Controller
 
         $sender = Auth::user();
 
-        // Check if the other user already liked us (mutual match)
+        // Recherche un like en attente de la personne visée vers l'utilisateur actuel.
         $existingMatch = Match_::where('user_1_id', $targetId)
             ->where('user_2_id', $userId)
             ->where('statut', 'en_attente')
             ->first();
 
         if ($existingMatch) {
-            // Mutual match — accept immediately
+            // Accepte le like réciproque et crée une conversation avec le message initial.
             $existingMatch->update(['statut' => 'accepte']);
             $chat = Chat::create([
                 'match_id'       => $existingMatch->id,
@@ -88,7 +95,7 @@ class SwipeController extends Controller
                 'lu'         => false,
             ]);
 
-            // Notify both
+            // Informe les deux personnes que le match est créé.
             Notification::create([
                 'user_id'      => $targetId,
                 'from_user_id' => $userId,
@@ -107,7 +114,7 @@ class SwipeController extends Controller
             return response()->json(['status' => 'matched', 'message' => 'C\'est un match!']);
         }
 
-        // One-sided like — create pending message request
+        // Sans like réciproque, crée une demande de message en attente.
         $match = Match_::create([
             'user_1_id' => $userId,
             'user_2_id' => $targetId,
@@ -127,7 +134,7 @@ class SwipeController extends Controller
             'lu'         => false,
         ]);
 
-        // Notify the target that they have a message request (1 notif for like + message)
+        // Notifie le destinataire de la demande de message.
         Notification::create([
             'user_id'      => $targetId,
             'from_user_id' => $userId,
@@ -136,13 +143,13 @@ class SwipeController extends Controller
             'type'         => 'message',
         ]);
 
-        // Send email if the target has an email address
+        // Tente d'envoyer un courriel si le destinataire a une adresse enregistrée.
         $target = \App\Models\User::find($targetId);
         if ($target && !empty($target->email)) {
             try {
                 Mail::to($target->email)->send(new MessageRequestMail($sender, $message));
             } catch (\Exception $e) {
-                // Mail not configured — silently skip
+                // L'échec du courriel n'empêche pas la demande de message d'être créée.
             }
         }
 
